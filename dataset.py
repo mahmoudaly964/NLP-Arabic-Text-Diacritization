@@ -20,7 +20,11 @@ class DiacriticsDataset(Dataset):
         with open('linguistic_resources/arabic_letters.pickle', 'rb') as file:
             self.arabic_letters = pickle.load(file)
         
-        
+        # ============================================
+        # FIXED: Sort the arabic_letters to ensure deterministic order
+        # PROBLEM: If arabic_letters is a set, enumerate() gives random order each time
+        # SOLUTION: Convert to sorted list before creating the mapping
+        # ============================================
         if isinstance(self.arabic_letters, set):
             self.arabic_letters = sorted(list(self.arabic_letters))
         
