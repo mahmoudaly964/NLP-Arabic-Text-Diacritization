@@ -19,7 +19,11 @@ class DiacriticsDataset(Dataset):
             
         with open('linguistic_resources/arabic_letters.pickle', 'rb') as file:
             self.arabic_letters = pickle.load(file)
-            
+        
+        
+        if isinstance(self.arabic_letters, set):
+            self.arabic_letters = sorted(list(self.arabic_letters))
+        
         self.characters2id = {char:i for i, char in enumerate(self.arabic_letters)}
         self.id2characters = {i:char for char, i in self.characters2id.items()}
         
@@ -58,7 +62,7 @@ class DiacriticsDataset(Dataset):
         return char in self.arabic_letters
     
     def clean(self, corpus:str, test:bool=False) -> str:        
-        allowed_chars = self.diacritics | self.arabic_letters | {'.'}
+        allowed_chars = self.diacritics | set(self.arabic_letters) | {'.'}
         pattern = f'[^{"".join(allowed_chars)}]'
         cleaned_corpus = re.sub(pattern, '', corpus)
         return cleaned_corpus
