@@ -38,7 +38,7 @@ class BiLSTM(nn.Module):
 
         return output
     
-    def train_(self, train_dataset, batch_size=64, epochs=10, learning_rate=0.001, pad_idx=14):
+    def train_(self, train_dataset, batch_size=64, epochs=10, learning_rate=0.001, pad_idx=15):
         """
         Train the model on the training set.
         Args:
@@ -117,7 +117,7 @@ class BiLSTM(nn.Module):
         
         print("Finished Training")
     
-    def evaluate(self, test_dataset, batch_size=256, pad_idx=14):
+    def evaluate(self, test_dataset, batch_size=256, pad_idx=15):
         """
         Evaluate the model on a test/validation set.
         Args:
@@ -379,7 +379,7 @@ class BiLSTMWithAraBERT(nn.Module):
         return outputs, char_counts
     
     def train_(self, sentences: List[str], labels: List[List[int]], 
-               batch_size=16, epochs=10, learning_rate=1e-5, pad_idx=14):
+               batch_size=16, epochs=10, learning_rate=1e-5, pad_idx=15):
         """
         Train the model with proper hyperparameters.
         
@@ -484,7 +484,7 @@ class BiLSTMWithAraBERT(nn.Module):
         return all_predictions
     
     def evaluate(self, sentences: List[str], labels: List[List[int]], 
-                 batch_size=32, pad_idx=14):
+                 batch_size=32, pad_idx=15):
         """Evaluate on validation set."""
         device = next(self.parameters()).device
         self.eval()
@@ -638,7 +638,7 @@ class BiLSTMWithCharCNN(nn.Module):
         output = self.linear(lstm_out)  # (batch, seq_len, n_classes)
         return output
 
-    def train_(self, train_dataset, batch_size=64, epochs=10, learning_rate=0.001, pad_idx=14):
+    def train_(self, train_dataset, batch_size=64, epochs=10, learning_rate=0.001, pad_idx=15):
         train_loader = DataLoader(
             train_dataset,
             batch_size=batch_size,
@@ -673,7 +673,7 @@ class BiLSTMWithCharCNN(nn.Module):
             print(f"Epoch {epoch+1}/{epochs} | Loss: {epoch_loss:.4f} | Accuracy: {epoch_acc:.4f}")
         print("Finished Training")
 
-    def evaluate(self, test_dataset, batch_size=256, pad_idx=14):
+    def evaluate(self, test_dataset, batch_size=256, pad_idx=15):
         test_loader = DataLoader(
             test_dataset,
             batch_size=batch_size,
@@ -730,7 +730,7 @@ class BiLSTMWithOneHot(nn.Module):
         output = self.linear(lstm_out)
         return output
 
-    def train_(self, train_dataset, batch_size=64, epochs=10, learning_rate=0.001, pad_idx=14):
+    def train_(self, train_dataset, batch_size=64, epochs=10, learning_rate=0.001, pad_idx=15):
         train_loader = DataLoader(
             train_dataset,
             batch_size=batch_size,
@@ -765,7 +765,7 @@ class BiLSTMWithOneHot(nn.Module):
             print(f"Epoch {epoch+1}/{epochs} | Loss: {epoch_loss:.4f} | Accuracy: {epoch_acc:.4f}")
         print("Finished Training")
 
-    def evaluate(self, test_dataset, batch_size=256, pad_idx=14):
+    def evaluate(self, test_dataset, batch_size=256, pad_idx=15):
         test_loader = DataLoader(
             test_dataset,
             batch_size=batch_size,
